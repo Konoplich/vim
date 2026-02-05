@@ -13,7 +13,7 @@
 
 #include "vim.h"
 
-#if defined(FEAT_SPELL) || defined(PROTO)
+#if defined(FEAT_SPELL)
 
 /*
  * Use this to adjust the score after finding suggestions, based on the
@@ -512,7 +512,7 @@ spell_suggest(int count)
 	    badlen = ml_get_curline_len() - (int)curwin->w_cursor.col;
     }
     // Find the start of the badly spelled word.
-    else if (spell_move_to(curwin, FORWARD, TRUE, TRUE, NULL) == 0
+    else if (spell_move_to(curwin, FORWARD, SMT_ALL, TRUE, NULL) == 0
 	    || curwin->w_cursor.col > prev_cursor.col)
     {
 	// No bad word or it starts after the cursor: use the word under the
@@ -568,7 +568,7 @@ spell_suggest(int count)
 	// When 'rightleft' is set the list is drawn right-left.
 	cmdmsg_rl = curwin->w_p_rl;
 	if (cmdmsg_rl)
-	    msg_col = Columns - 1;
+	    msg_col = cmdline_width - 1;
 #endif
 
 	// List the suggestions.

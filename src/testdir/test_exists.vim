@@ -1,6 +1,6 @@
 " Tests for the exists() function
 
-import './vim9.vim' as v9
+import './util/vim9.vim' as v9
 
 func Test_exists()
   augroup myagroup
@@ -112,6 +112,13 @@ func Test_exists()
   call assert_equal(0, exists(':invalidcmd'))
   " Internal command with a count
   call assert_equal(0, exists(':3buffer'))
+
+  " Valid internal command (full match)
+  call assert_equal(2, exists(':k'))
+  " Non-existing internal command (':k' with arg 'e')
+  call assert_equal(0, exists(':ke'))
+  " Valid internal command (partial match)
+  call assert_equal(1, exists(':kee'))
 
   " User defined command (full match)
   command! MyCmd :echo 'My command'
